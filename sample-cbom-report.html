@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>pqscan CBOM Report</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:40px;color:#111}
+h1{font-size:22px} .meta{color:#666;font-size:13px}
+.cards{display:flex;gap:16px;margin:20px 0}
+.card{border:1px solid #ddd;border-radius:10px;padding:14px 22px}
+.vuln .num{color:#c0392b;font-size:32px;font-weight:700}
+.trans .num{color:#b8860b;font-size:32px;font-weight:700}
+.safe .num{color:#1e8449;font-size:32px;font-weight:700}
+.priority{font-size:18px;font-weight:600;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:16px}
+td,th{border-bottom:1px solid #eee;padding:6px 10px;text-align:left}
+tr.vulnerable td:first-child{color:#c0392b;font-weight:600}
+tr.transition td:first-child{color:#b8860b;font-weight:600}
+tr.safe td:first-child{color:#1e8449;font-weight:600}
+</style><base target="_blank">
+</head><body>
+<h1>pqscan — Cryptographic Bill of Materials</h1>
+<div class='meta'>Target: /tmp/vulnapp &middot; Scanned: 2026-12-25T07:45:02.928134Z &middot; Standard: NIST IR 8547 (deprecation after 2030, disallowed after 2035)</div>
+<div class='cards'>
+<div class='card vuln'><div class='num'>12</div>Vulnerable findings</div>
+<div class='card trans'><div class='num'>2</div>Transition items</div>
+<div class='card safe'><div class='num'>1</div>PQC / safe</div>
+</div>
+<div class='priority'>Migration priority: HIGH — Begin inventory review and pilot ML-KEM/ML-DSA replacements.</div>
+<table><tr><th>Severity</th><th>Location</th><th>Evidence</th></tr><tr class='vulnerable'><td>VULNERABLE</td><td>certs/server.pem:1</td><td>PEM key/certificate file — inspect algorithm (algo: EC)</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>nginx.conf:1</td><td>ssl_certificate /etc/ssl/cert.pem;</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>requirements.txt:1</td><td>rsa</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>requirements.txt:2</td><td>pycryptodome</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/App.java:2</td><td>KeyPairGenerator kpg = KeyPairGenerator.getInstance(&quot;RSA&quot;);</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/App.java:3</td><td>KeyAgreement ka = KeyAgreement.getInstance(&quot;ECDH&quot;);</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/App.java:4</td><td>Signature sig = Signature.getInstance(&quot;SHA256withECDSA&quot;);</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/api.js:4</td><td>const kp = crypto.generateKeyPairSync(&#x27;ec&#x27;, { namedCurve: &#x27;prime256v1&#x27; });</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/api.js:5</td><td>const token = sign({user: 1}, secret, {algorithm: &#x27;RS256&#x27;});</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/server.py:6</td><td>key = RSA.generate(2048)</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/server.py:7</td><td>ec_key = ec.generate_private_key(ec.SECP256R1())</td></tr><tr class='vulnerable'><td>VULNERABLE</td><td>src/server.py:8</td><td>sig_key = ed25519.Ed25519PrivateKey.generate()</td></tr><tr class='transition'><td>TRANSITION</td><td>nginx.conf:2</td><td>ssl_protocols TLSv1.2;</td></tr><tr class='transition'><td>TRANSITION</td><td>src/server.py:9</td><td>ctx = ssl.SSLContext(ssl.PROTOCOL_TLSv1_2)</td></tr><tr class='safe'><td>SAFE</td><td>src/pqc_new.py:2</td><td>kem = KeyEncapsulation(&#x27;ML-KEM-768&#x27;)</td></tr></table>
+</body></html>
